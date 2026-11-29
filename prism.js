@@ -40,6 +40,32 @@ function trace(faces, entry, dir, n, far) {
   return pts;
 }
 
+// Slate grey backdrop with ribbons of fine dark lines. Points are on a 1200x675 board, stretched to the hero.
+const XS = [0, 100, 200, 300, 450, 600, 720, 840, 980, 1100, 1200];
+const RIBBONS = [ // [top edge, bottom edge, lines], as y values at each XS
+  [[235, 205, 165, 140, 152, 190, 235, 280, 300, 230, 40], [385, 465, 578, 625, 610, 575, 540, 485, 400, 300, 130], 56],
+  [[250, 222, 185, 165, 175, 215, 268, 272, 190, 40, -90], [262, 236, 200, 180, 195, 228, 272, 300, 298, 160, 0], 18],
+];
+function drawBackdrop(g, w, h) {
+  const grey = g.createLinearGradient(0, 0, w * .35, h);
+  [[0, '#7d848b'], [.45, '#555c63'], [1, '#2e3237']].forEach(([at, c]) => grey.addColorStop(at, c));
+  g.fillStyle = grey; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(16,18,20,.55)'; g.lineWidth = Math.max(.6, w / 2400);
+  for (const [top, bottom, lines] of RIBBONS) {
+    for (let i = 0; i < lines; i++) {
+      const y = XS.map((_, n) => top[n] + (bottom[n] - top[n]) * i / (lines - 1));
+      g.beginPath(); g.moveTo(0, y[0] * h / 675);
+      for (let n = 0; n < XS.length - 1; n++) { // Catmull-Rom through the points, as bezier segments
+        const a = Math.max(0, n - 1), b = Math.min(XS.length - 1, n + 2);
+        g.bezierCurveTo((XS[n] + (XS[n + 1] - XS[a]) / 6) * w / 1200, (y[n] + (y[n + 1] - y[a]) / 6) * h / 675,
+          (XS[n + 1] - (XS[b] - XS[n]) / 6) * w / 1200, (y[n + 1] - (y[b] - y[n]) / 6) * h / 675,
+          XS[n + 1] * w / 1200, y[n + 1] * h / 675);
+      }
+      g.stroke();
+    }
+  }
+}
+
 export function prismHero(section, canvas, reduced) {
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -47,7 +73,8 @@ export function prismHero(section, canvas, reduced) {
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 20000);
 
-  // light plane: half resolution keeps it soft and cheap
+  // light plane: half resolution keeps it soft and cheap; the backdrop stays full size so its lines stay fine
+  const wall = document.createElement('canvas');
   const sheet = document.createElement('canvas'), light = document.createElement('canvas');
   const sg = sheet.getContext('2d'), lg = light.getContext('2d');
   const texture = new THREE.CanvasTexture(sheet);
@@ -65,14 +92,17 @@ export function prismHero(section, canvas, reduced) {
     W = section.clientWidth; H = section.clientHeight;
     const small = W < 820;
     S = small ? Math.min(W * .6, H * .28) : Math.min(W * .3, H * .5);
-    cx = small ? W * .5 : W * .7;
+    cx = small ? W * .5 : W * .74;
     cy = small ? H * .76 : H * .58;
     const R = S / Math.sqrt(3), top = [cx, cy - R], right = [cx + S / 2, cy + R / 2], left = [cx - S / 2, cy + R / 2];
     // faces[0] is the lit right face; n is the outward normal
     faces = [{a: top, b: right, n: [Math.cos(-Math.PI / 6), -.5]}, {a: right, b: left, n: [0, 1]}, {a: left, b: top, n: [-Math.cos(Math.PI / 6), -.5]}];
 
     renderer.setSize(W, H, false);
-    sheet.width = light.width = Math.ceil(W / 2); sheet.height = light.height = Math.ceil(H / 2);
+    light.width = Math.ceil(W / 2); light.height = Math.ceil(H / 2);
+    const r = Math.min(devicePixelRatio, 2);
+    sheet.width = wall.width = Math.ceil(W * r); sheet.height = wall.height = Math.ceil(H * r);
+    drawBackdrop(wall.getContext('2d'), wall.width, wall.height);
     texture.dispose();
 
     const depth = S * .45, bevel = S * .025, D = H / 2 / Math.tan(Math.PI / 12);
@@ -108,8 +138,10 @@ export function prismHero(section, canvas, reduced) {
 
     const line = (a, b, width, style) => { g.strokeStyle = style; g.lineWidth = width; g.lineCap = 'round'; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); };
     const source = add(entry, dir, -far);
-    line(source, entry, 14, 'rgba(255,255,255,.3)');
-    line(source, entry, 5, '#fff');
+    // the incoming beam fades out to the left so it never washes over the headline
+    const fade = alpha => { const f = g.createLinearGradient(...entry, ...add(entry, dir, -S * 1.1)); f.addColorStop(0, `rgba(255,255,255,${alpha})`); f.addColorStop(1, 'rgba(255,255,255,0)'); return f; };
+    line(source, entry, 14, fade(.3));
+    line(source, entry, 5, fade(1));
 
     const paths = WAVES.map(w => trace(faces, entry, dir, 1.2 + .1 / (w / 1000) ** 2, far));
     for (let i = 1; i < paths.length; i++) {
@@ -119,7 +151,7 @@ export function prismHero(section, canvas, reduced) {
         let style = `rgba(${rgb},.2)`;
         if (out) {
           style = g.createLinearGradient(...a[s - 1], ...add(a[s - 1], add(a[s], a[s - 1], -1), .35));
-          [[0, .6], [.3, .28], [.6, .08], [1, 0]].forEach(([at, al]) => style.addColorStop(at, `rgba(${rgb},${al})`));
+          [[0, .45], [.2, .16], [.4, .03], [1, 0]].forEach(([at, al]) => style.addColorStop(at, `rgba(${rgb},${al})`));
         }
         g.fillStyle = style; g.beginPath();
         g.moveTo(...a[s - 1]); g.lineTo(...a[s]); g.lineTo(...b[s]); g.lineTo(...b[s - 1]);
@@ -127,13 +159,11 @@ export function prismHero(section, canvas, reduced) {
       }
     }
 
-    const back = sg.createLinearGradient(0, 0, 0, sheet.height);
-    back.addColorStop(0, '#071a4d'); back.addColorStop(1, '#071a4d');
     sg.globalCompositeOperation = 'source-over'; sg.filter = 'none';
-    sg.fillStyle = back; sg.fillRect(0, 0, sheet.width, sheet.height);
+    sg.globalAlpha = 1; sg.drawImage(wall, 0, 0);
     sg.globalCompositeOperation = 'lighter';
     for (const [blur, alpha] of [[10, .55], [3, .7], [1, 1]]) {
-      sg.filter = `blur(${blur}px)`; sg.globalAlpha = alpha; sg.drawImage(light, 0, 0);
+      sg.filter = `blur(${blur}px)`; sg.globalAlpha = alpha; sg.drawImage(light, 0, 0, sheet.width, sheet.height);
     }
     sg.globalAlpha = 1;
     texture.needsUpdate = true;
