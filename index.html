@@ -674,7 +674,7 @@ img, svg { display: block; }
 
 <script>
 // ---- Placeholder data: replace with real details ----
-const CONTACT = { phone: '+91 00000 00000', email: 'info@ceratec.example', sales: 'sales@ceratec.example', address: 'Placeholder address, Industrial Estate, City – 000000, India', whatsapp: 'https://wa.me/910000000000' };
+const CONTACT = { phone: '+91 00000 00000', email: 'info@ceratec.example', sales: 'sales@ceratec.example', whatsapp: 'https://wa.me/910000000000' };
 const PRODUCTS = [
   // img: Blender renders in /img (shortcut: several products share one render; swap in real product photos later)
   { name: 'Solid Carbide End Mill – 4 Flute', cat: 'End Mills', tags: 'carbide milling steel square', img: 'endmill', spec: 'Ø1–25 mm · AlCrN' },
@@ -855,11 +855,16 @@ const COVER_ART = {
 })();
 
 // ---- Socials, contact details, marquee ----
+const OFFICES = [
+  ['China HQ', 'Zhenbei Village, Yuanzhu Town, Taixing City, Taizhou, Jiangsu Province, China'],
+  ['India branch', '23/76B-1, Avarampalayam, Kamadhenu Nagar, Krishnarayapuram, Illango Nagar, Coimbatore, Tamil Nadu 641006, India']
+];
+const mapLink = a => `<a class="ulink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener">View on Google Maps</a>`;
 const socialIcon = s => `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${s.d}"/></svg>`;
 $('#heroSocials').innerHTML = SOCIALS.map((s, i) => `${i ? `<li class="slash fade" style="--d:${1.15 + i * .14}s" aria-hidden="true">/</li>` : ''}<li class="fade" style="--d:${1.2 + i * .14}s"><a class="ulink" href="${s.url}" target="_blank" rel="noopener">${s.name}</a></li>`).join('');
 $('#footSocials').innerHTML = SOCIALS.map(s => `<a class="round" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}">${socialIcon(s)}<span class="tip">Follow us on ${s.name}</span></a>`).join('');
-$('#details').innerHTML = [['Address', esc(CONTACT.address)], ['Phone', `<a class="ulink" href="tel:${CONTACT.phone.replace(/\s/g, '')}">${CONTACT.phone}</a>`], ['Email', `<a class="ulink" href="mailto:${CONTACT.sales}">${CONTACT.sales}</a>`]].map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
-$('#footContact').innerHTML = `<li>${esc(CONTACT.address)}</li><li>${CONTACT.phone}</li><li>${CONTACT.email}</li>`;
+$('#details').innerHTML = [...OFFICES.map(([label, a]) => [label, `${esc(a)}<br>${mapLink(a)}`]), ['Phone', `<a class="ulink" href="tel:${CONTACT.phone.replace(/\s/g, '')}">${CONTACT.phone}</a>`], ['Email', `<a class="ulink" href="mailto:${CONTACT.sales}">${CONTACT.sales}</a>`]].map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
+$('#footContact').innerHTML = OFFICES.map(([label, a]) => `<li><b>${label}</b><br>${esc(a)}<br>${mapLink(a)}</li>`).join('') + `<li>${CONTACT.phone}</li><li>${CONTACT.email}</li>`;
 $('#waBtn').href = CONTACT.whatsapp;
 const IND = ['Aerospace', 'Automotive', 'Die & Mould', 'Medical', 'Energy', 'General Engineering'];
 $('#marquee').innerHTML = [...IND, ...IND].map(w => `<span>${esc(w)}</span><i>✦</i>`).join('');

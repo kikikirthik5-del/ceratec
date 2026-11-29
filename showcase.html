@@ -15,9 +15,11 @@ a{color:inherit;text-decoration:none}
 h1,h2,.btn{font-family:'Sour Gummy',system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:6;pointer-events:none}
 section{position:relative;height:100vh;min-height:560px;background:radial-gradient(44% 62% at var(--gx,70%) 55%,rgba(86,145,250,.95),rgba(76,134,245,.55) 30%,transparent 70%),linear-gradient(90deg,#123fa6,transparent 24% 76%,#123fa6),var(--stage)}
-#hero{background:linear-gradient(#030b26 0 55%,#0b2e8a 82%,var(--stage));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
-#hero h1{position:relative;z-index:7;font:400 calc(158*var(--u))/.95 Antonio,'Arial Narrow',sans-serif;letter-spacing:-.012em}
-#hero p{position:relative;z-index:7;margin-top:calc(40*var(--u));font-size:calc(20*var(--u))}
+#hero{isolation:isolate;background:linear-gradient(#030b26,#0a2168 60%,var(--stage));display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:110px calc(56*var(--u)) 0 max(calc(56*var(--u)),calc((100% - 1192px)/2))}
+#prism{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y}
+#hero h1{position:relative;z-index:7;font:400 calc(132*var(--u))/.95 Antonio,'Arial Narrow',sans-serif;letter-spacing:-.012em}
+#hero h1,#hero p{text-shadow:0 2px 18px rgba(3,11,38,.85)}
+#hero p{position:relative;z-index:7;margin-top:calc(32*var(--u));font-size:calc(20*var(--u))}
 .go{position:relative;z-index:7;display:grid;place-items:center;width:56px;height:56px;margin-top:28px;border:1.5px solid #fff;border-radius:50%;font-size:24px}
 .go:hover{background:#fff;color:var(--ink)}
 .copy{position:absolute;z-index:7;left:calc(56*var(--u));top:54%;transform:translateY(-50%);width:calc(560*var(--u))}
@@ -26,7 +28,7 @@ h2{font-size:calc(82*var(--u));line-height:.95;margin-bottom:calc(26*var(--u))}
 .copy p{opacity:.94;margin-bottom:calc(20*var(--u));max-width:calc(470*var(--u))}
 .copy ul{list-style:none;display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-bottom:calc(30*var(--u))}
 .copy li{border:1.5px solid rgba(255,255,255,.85);border-radius:99px;padding:calc(6*var(--u)) calc(16*var(--u));font-size:calc(15*var(--u));font-weight:700}
-.btn{font-size:calc(22*var(--u));height:calc(58*var(--u));padding:0 calc(32*var(--u));transition:transform .4s}
+.btn{display:inline-flex;align-items:center;border-radius:99px;background:var(--ink);font-size:calc(22*var(--u));height:calc(58*var(--u));padding:0 calc(32*var(--u));transition:transform .4s}
 .btn:hover{transform:scale(1.04)}
 .ribbon{position:absolute;z-index:4;left:0;width:100%;height:calc(220*var(--u));top:calc(-90*var(--u));pointer-events:none}
 .ribbon text{font:900 70px 'Sour Gummy',sans-serif;fill:var(--mark)}
@@ -78,7 +80,7 @@ section.page.band{background:#0a4da2;color:#fff}
   :root{--u:min(calc(100vw/390),calc(100vh/844))}
   section{min-height:640px}
   body{font-size:15px}
-  #hero h1{font-size:clamp(64px,19vw,110px)}#hero p{font-size:17px}
+  #hero{justify-content:flex-start;padding:150px 22px 0}#hero h1{font-size:clamp(56px,16vw,96px)}#hero p{font-size:17px;margin-top:18px}.go{margin-top:18px;width:48px;height:48px}
   .copy,.right .copy{left:22px;right:22px;width:auto;top:80px;transform:none}
   #turning .copy{top:40px}
   h2{font-size:42px;margin-bottom:14px}
@@ -101,7 +103,8 @@ section.page.band{background:#0a4da2;color:#fff}
 <canvas id="gl" aria-hidden="true"></canvas>
 <main>
 <section id="hero">
-  <h1>Ground, not guessed.</h1>
+  <canvas id="prism" aria-hidden="true"></canvas>
+  <h1>Ground,<br>not guessed.</h1>
   <p>Carbide cutting tools.<br>Turning, milling, grooving and specials.</p>
   <a class="go" href="#turning" aria-label="See the tools">&#8595;</a>
 </section>
@@ -202,6 +205,7 @@ cf.oninput();
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {prismHero} from './prism.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width:820px),(max-aspect-ratio:4/5)');
@@ -218,44 +222,7 @@ const camera = new THREE.PerspectiveCamera(28, 1, .1, 100); camera.position.z = 
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
-// hero valley: glowing points over rolling ground that drift toward the viewer and part around the mouse
-const N = small.matches ? 5000 : 14000, pos = new Float32Array(N * 3), seed = new Float32Array(N);
-for (let i = 0; i < N; i++) {
-  pos[i*3] = (Math.random() - .5) * 26; pos[i*3+2] = Math.random() * -30;
-  seed[i] = Math.random();
-}
-const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-geo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
-const valley = new THREE.Points(geo, new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  uniforms: {uTime: {value: 0}, uFade: {value: 1}, uMouse: {value: new THREE.Vector2(9, 9)}, uAspect: {value: 1}, uPx: {value: renderer.getPixelRatio()}},
-  vertexShader: `
-    attribute float seed; uniform float uTime, uAspect, uPx; uniform vec2 uMouse; varying float vA; varying float vS;
-    void main(){
-      vec3 p = position;
-      p.z = mod(p.z + uTime * .7, 30.) - 22.;
-      p.y = -3.4 + pow(abs(p.x) / 6., 2.) + sin(p.x * .7 + (p.z - uTime * .7) * .45) * .45 + seed * .5;
-      vec4 c = projectionMatrix * modelViewMatrix * vec4(p, 1.);
-      vec2 d = (c.xy / c.w - uMouse) * vec2(uAspect, 1.);
-      float push = smoothstep(.35, 0., length(d));
-      c.xy += normalize(d + .0001) * push * .12 * c.w / vec2(uAspect, 1.);
-      gl_Position = c; vS = seed;
-      float near = smoothstep(-22., -3., p.z);
-      gl_PointSize = (1.5 + seed * seed * 9.) * uPx * (.35 + near) + push * 4.;
-      vA = smoothstep(-22., -14., p.z) * (1. - smoothstep(4., 8., p.z)) + push;
-    }`,
-  fragmentShader: `
-    uniform float uFade; varying float vA; varying float vS;
-    void main(){
-      float a = smoothstep(.5, 0., length(gl_PointCoord - .5));
-      vec3 col = mix(vec3(.2, .5, 1.), vec3(1.), step(.82, vS));
-      gl_FragColor = vec4(col, a * vA * uFade);
-    }`
-}));
-valley.frustumCulled = false;
-scene.add(valley);
-addEventListener('pointermove', e => valley.material.uniforms.uMouse.value.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2));
+const drawPrism = prismHero(hero, prism, reduced);
 
 // x, y = centre as a fraction of the viewport; h = longest side as a fraction of its height; roll, pitch in degrees
 const ORDER = ['insert', 'endmill', 'grooving', 'threadmill'];
@@ -285,11 +252,7 @@ const clamp = t => Math.min(1, Math.max(0, t));
 let prev = performance.now(), offset = 0;
 renderer.setAnimationLoop(now => {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
-  const u = valley.material.uniforms;
-  if (!reduced) u.uTime.value += dt;
-  u.uAspect.value = camera.aspect;
-  u.uFade.value = clamp(1 - scrollY / (turning.offsetTop * .8));
-  valley.visible = u.uFade.value > 0;
+  drawPrism(now);
   drag.hidden = scrollY < turning.offsetTop * .6 || scrollY > special.offsetTop + innerHeight * .4;
 
   let i = 0; while (i < 2 && scrollY >= secs[i+1].offsetTop) i++;
