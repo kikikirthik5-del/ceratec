@@ -76,6 +76,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .copy p{margin-bottom:12px}.copy ul{margin-bottom:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* black, blue and white */
+.page{--ink:#08090b;--mut:#485066;--line:#cdd6ea;--link:#1f57d6;background:#fff;color:var(--ink);color-scheme:light}
+.page.alt{background:#eef3fd}
+.page.band{background:#1f57d6;color:#fff}
+.calc input,.calc select{background:#fff;border-color:#6b7690}
+#milling,#special{background:#0a1430}
+/* drawing-paper backgrounds behind the 3D tools */
+#turning,#milling,#grooving,#special,.foot{background-color: #081230; background-image: linear-gradient(rgb(126 168 255 / .16) 1px, transparent 1px), linear-gradient(90deg, rgb(126 168 255 / .16) 1px, transparent 1px), linear-gradient(rgb(126 168 255 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(126 168 255 / .07) 1px, transparent 1px); background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;}
+.page h2::before{content:'';display:block;width:64px;height:5px;background:#2f6ae0;margin-bottom:16px}
+.page.band h2::before{background:#fff}
 </style>
 </head>
 <body>

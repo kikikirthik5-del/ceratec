@@ -13,7 +13,7 @@
 <style>
 /* Palette: navy + its colour-wheel opposite (orange) on cream paper */
 :root {
-  --page: #08090b; --paper: #121418; --sheet: #191c22; --band: #121418;
+  --page: #081230; --paper: #0d1a40; --sheet: #102050; --band: #060d24;
   --ink: #eef0f4; --ink-2: #c9ced8; --accent: #2f6ae0; --accent-soft: #7ea8ff;
   --muted: #9aa2b1; --line: rgb(255 255 255 / .14);
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -216,19 +216,9 @@ img, svg { display: block; }
   .pad { position: absolute; right: 0; bottom: 0; width: min(440px, 32vw); top: calc(1vh + var(--fs) * 1.62 + 20px); min-height: 0; z-index: 1; } /* anchored under TEC so the tilted sheet never touches it */
 }
 
-/* Custom cursor (mouse only) */
-.cursor { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
-.c-dot, .c-ring, .c-disc { position: absolute; top: 0; left: 0; border-radius: 50%; opacity: 0; transition: opacity .3s; }
-.c-dot { width: 10px; height: 10px; margin: -5px; background: var(--accent); box-shadow: 0 0 0 2px var(--page); transition: opacity .3s, scale .3s var(--ease); }
-.c-ring { width: 44px; height: 44px; margin: -22px; border: 1.5px solid var(--accent); scale: .2; transition: opacity .35s, scale .35s var(--ease); }
-.c-disc { width: 72px; height: 72px; margin: -36px; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; scale: 0; transition: opacity .4s, scale .4s var(--ease); }
-.cursor.on .c-dot { opacity: 1; }
-.cursor.link .c-ring { opacity: 1; scale: 1; } .cursor.link .c-dot { scale: .5; }
-.cursor.read .c-disc { opacity: 1; scale: 1; } .cursor.read .c-dot { scale: 0; }
-.has-cursor, .has-cursor a, .has-cursor button, .has-cursor .book-frame { cursor: none; }
 
 /* Mini bar once the hero has scrolled away */
-.minibar { position: fixed; padding-top: var(--safe-top); top: 0; inset-inline: 0; z-index: 50; background: rgb(8 9 11 / .9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transform: translateY(-100%); transition: transform .5s var(--ease); }
+.minibar { position: fixed; padding-top: var(--safe-top); top: 0; inset-inline: 0; z-index: 50; background: rgb(6 13 36 / .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transform: translateY(-100%); transition: transform .5s var(--ease); }
 .minibar.show { transform: none; }
 .minibar .wrap { height: 60px; display: flex; align-items: center; gap: clamp(8px, 3vw, 24px); }
 .minibar .logo { font: 700 22px/1 var(--display); letter-spacing: -.045em; color: var(--accent); margin-right: auto; }
@@ -462,6 +452,23 @@ html { color-scheme: dark; }
 .dot::after { animation: none !important; }
 .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 14px; padding: 0 var(--gutter); font-size: clamp(20px, 2.4vw, 30px); }
 .marquee-track span:nth-of-type(n + 7), .marquee-track i:nth-of-type(n + 7) { display: none; }
+/* black, blue and white bands instead of grey on grey */
+#about, #contact { --page: #ffffff; --paper: #eef3fd; --sheet: #ffffff; --ink: #08090b; --ink-2: #26304a; --accent: #1f57d6; --muted: #485066; --line: rgb(8 9 11 / .16); background: #ffffff; color: #08090b; color-scheme: light; }
+#catalogue { background: #1f57d6; color: #fff; --band: #1f57d6; --accent: #fff; --accent-soft: #fff; --muted: #fff; --line: rgb(255 255 255 / .35); }
+#catalogue .cta { color: #fff; border-color: #fff; } #catalogue .cta::before { background: #08090b; } #catalogue .mark { color: #1f57d6; } #catalogue .cta:hover .mark { color: #fff; }
+.marquee { background: #1f57d6; } .marquee-track i { color: #fff; }
+/* industrial: drawing-paper backgrounds, dimension lines, catalogue cards */
+body, #products, .footer { background-color: #081230; background-image: linear-gradient(rgb(126 168 255 / .16) 1px, transparent 1px), linear-gradient(90deg, rgb(126 168 255 / .16) 1px, transparent 1px), linear-gradient(rgb(126 168 255 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(126 168 255 / .07) 1px, transparent 1px); background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px; }
+.hero { background-color: #081230; background-image: linear-gradient(rgb(126 168 255 / .16) 1px, transparent 1px), linear-gradient(90deg, rgb(126 168 255 / .16) 1px, transparent 1px), linear-gradient(rgb(126 168 255 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(126 168 255 / .07) 1px, transparent 1px); background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px; }
+.sec .eyebrow { display: flex; align-items: center; gap: 12px; }
+.sec .eyebrow::before { content: ''; width: 56px; height: 9px; border: solid var(--accent); border-width: 0 2px; background: linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat; }
+#products .card { background: #fff; color: #08090b; border: 0; border-top: 4px solid #2f6ae0; border-radius: 0; }
+#products .card:hover { box-shadow: none; }
+#products .card-img { background: #060d24; }
+#products .card-cat { color: #1f57d6; } #products .card-spec { color: #485066; }
+#products .card-link { color: #08090b; border-top: 1px solid #cdd6ea; padding-top: 12px; }
+.values { border-color: var(--accent); } .value { border-top: 4px solid var(--accent); }
+.panel, .book-frame { border-radius: 0; }
 </style>
 </head>
 <body>
@@ -486,7 +493,6 @@ html { color-scheme: dark; }
   </svg>
 </div>
 
-<div class="cursor" id="cursor" aria-hidden="true"><div class="c-ring"></div><div class="c-disc">Open</div><div class="c-dot"></div></div>
 
 <header class="minibar" id="minibar">
   <div class="wrap">
@@ -927,26 +933,6 @@ addEventListener('keydown', e => {
 // ---- Mini bar after the hero ----
 new IntersectionObserver(([en]) => $('#minibar').classList.toggle('show', !en.isIntersecting)).observe($('.nav'));
 
-// ---- Ink cursor + parallax drift of the tool (mouse only) ----
-if (finePointer && !reduced) {
-  const cur = $('#cursor'), dot = cur.querySelector('.c-dot'), ring = cur.querySelector('.c-ring'), disc = cur.querySelector('.c-disc'), art = $('.art');
-  document.body.classList.add('has-cursor');
-  let x = -100, y = -100, rx = x, ry = y;
-  addEventListener('pointermove', e => {
-    x = e.clientX; y = e.clientY; cur.classList.add('on');
-    const t = e.target;
-    cur.classList.toggle('read', !!t.closest?.('.book-frame'));
-    cur.classList.toggle('link', !t.closest?.('.book-frame') && !!t.closest?.('a, button, input, textarea'));
-    art.style.setProperty('--px', `${(x / innerWidth * 2 - 1) * 14}px`);
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
-  (function tick() {
-    rx += (x - rx) * .22; ry += (y - ry) * .22;
-    dot.style.transform = `translate(${x}px, ${y}px)`;
-    ring.style.transform = disc.style.transform = `translate(${rx}px, ${ry}px)`;
-    requestAnimationFrame(tick);
-  })();
-}
 </script>
 <script type="module" src="session.js"></script>
 </body>
