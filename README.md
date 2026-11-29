@@ -7,7 +7,7 @@ No server, no database, no build step.
 |---|---|
 | `index.html` | Main site: products, catalogue, contact |
 | `showcase.html` (with `prism.js`, `fx.js`, `assets/`) | 3D tool showcase and cutting data calculator |
-| `login.html`, `login.js` | Log in page. Google sign-in greets the user by name; it protects nothing |
+| `login.html`, `login.js`, `login3d.js`, `session.js` | Log in page. Google sign-in greets the user by name; it protects nothing |
 | `privacy.html`, `terms.html`, `cookies.html`, `refund.html` | Draft legal pages |
 
 ## Layers of protection in place
@@ -25,7 +25,7 @@ No server, no database, no build step.
 | `rel="noopener"` on new-tab links | A page opened from here cannot control this one | |
 | Frame refusal on the log in page | Clickjacking protection | Log in page only; GitHub Pages cannot send a `frame-ancestors` header |
 | `noindex` on the log in page | Asks search engines not to list it | Not access control |
-| Data minimisation | No cookies, browser storage, analytics or trackers. The enquiry form sends and stores nothing | |
+| Data minimisation | No cookies, analytics or trackers. Browser storage holds only the signed-in first name. The enquiry form sends and stores nothing | |
 | No secrets in the code | No API keys, passwords or `.env` files in the repository. A Google OAuth client ID is public by design | |
 | Hosting | Static files only, so there is no database to inject or leak and no admin page | Network-level DDoS handling is whatever GitHub provides |
 
