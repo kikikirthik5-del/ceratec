@@ -284,8 +284,7 @@ def tool_shot(name, hero=False):
     render(os.path.join(OUT, f"{'hero-' if hero else ''}{name}.webp"))
 
 
-def insert_shot():
-    reset(960, 720)
+def build_insert():
     s, r_c = 12.9, 0.8          # side length, corner radius (CNMG 120408-ish)
     a, b = s * math.cos(math.radians(40)), s * math.sin(math.radians(40))
     corners = [Vector((a, 0)), Vector((0, b)), Vector((-a, 0)), Vector((0, -b))]
@@ -361,14 +360,114 @@ def insert_shot():
     bev.width, bev.segments, bev.limit_method = 0.12, 3, 'ANGLE'
     smooth(ins, 30)
     ins.rotation_euler = groove.rotation_euler = (0, 0, math.radians(18))  # cutters live in world space
+    return ins
+
+
+def build_grooving():
+    """Double-ended parting/grooving insert: side profile with V-seats, extruded across its width."""
+    prof = [(-8, -1.8), (-3, -1.8), (0, -1.0), (3, -1.8), (8, -1.8), (8, 2.2), (6.8, 2.2), (6, 1.6),
+            (4.6, 2.0), (3, 1.6), (0, 0.8), (-3, 1.6), (-4.6, 2.0), (-6, 1.6), (-6.8, 2.2), (-8, 2.2)]
+    me = bpy.data.meshes.new('grooving')
+    bm = bmesh.new()
+    front = [bm.verts.new((x, -1.5 if abs(x) > 5 else -1.2, z)) for x, z in prof]
+    back = [bm.verts.new((x, 1.5 if abs(x) > 5 else 1.2, z)) for x, z in prof]
+    bm.faces.new(front)
+    bm.faces.new(list(reversed(back)))
+    for i in range(len(prof)):
+        j = (i + 1) % len(prof)
+        bm.faces.new((back[i], back[j], front[j], front[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new('grooving', me)
+    bpy.context.scene.collection.objects.link(ob)
+    me.materials.append(principled('CVD body', (0.06, 0.06, 0.07), 1.0, 0.36))
+    me.materials.append(coating('tin'))
+    for f in me.polygons:
+        f.material_index = 1 if abs(f.center.x) > 4.5 else 0
+    bev = ob.modifiers.new('hone', 'BEVEL')
+    bev.width, bev.segments, bev.limit_method = 0.12, 3, 'ANGLE'
+    smooth(ob, 30)
+    return ob
+
+
+def insert_shot():
+    reset(960, 720)
+    build_insert()
     studio(2.6, 0)
     camera(None, loc=(31, -52, 46), target=(0, 0, -0.6), lens=105)
     render(os.path.join(OUT, 'insert.webp'))
 
 
+# ---------- glTF export (one GLB with every tool, for the web hero) ----------
+GLB_TOOLS = ['insert', 'endmill', 'grooving', 'threadmill']
+
+
+def _apply_mods(ob):
+    bpy.context.view_layer.objects.active = ob
+    for m in list(ob.modifiers):
+        try:
+            bpy.ops.object.modifier_apply(modifier=m.name)
+        except Exception:
+            ob.modifiers.remove(m)
+
+
+def _normalise(ob, name):
+    """Bake the transform, centre on the bounding box and scale the largest side to 1."""
+    bpy.ops.object.select_all(action='DESELECT')
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    ob.select_set(False)
+    me = ob.data
+    xs = [v.co for v in me.vertices]
+    lo = Vector((min(c.x for c in xs), min(c.y for c in xs), min(c.z for c in xs)))
+    hi = Vector((max(c.x for c in xs), max(c.y for c in xs), max(c.z for c in xs)))
+    k = 1.0 / max(hi - lo)
+    for v in me.vertices:
+        v.co = (v.co - (lo + hi) / 2) * k
+    ob.name = me.name = name
+
+
+def export_glb():
+    reset(64, 64)
+    keep = []
+    for i, name in enumerate(GLB_TOOLS):
+        before = set(bpy.context.scene.objects)
+        if name == 'insert':
+            ob = build_insert()
+        elif name == 'grooving':
+            ob = build_grooving()
+        else:
+            build_tool(TOOLS[name])
+            made = [o for o in bpy.context.scene.objects if o not in before]
+            bpy.ops.object.select_all(action='DESELECT')
+            for o in made:
+                o.select_set(True)
+            bpy.context.view_layer.objects.active = made[0]
+            bpy.ops.object.join()
+            ob = bpy.context.active_object
+        _apply_mods(ob)
+        # drop the boolean cutters now that they are baked in
+        for o in [o for o in bpy.context.scene.objects if o not in before and o is not ob]:
+            bpy.data.objects.remove(o, do_unlink=True)
+        _normalise(ob, 'tool_' + name)
+        ob.location = (i * 3, 0, 0)  # spread out so nothing overlaps in the file
+        keep.append(ob)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in keep:
+        o.select_set(True)
+    path = os.path.join(OUT, 'tools.glb')
+    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True,
+                              export_apply=True, export_yup=True)
+    print('wrote', path)
+
+
 for item in ITEMS:
     if item == 'hero':
         tool_shot('endmill', hero=True)
+    elif item == 'glb':
+        export_glb()
     elif item == 'insert':
         insert_shot()
     else:
