@@ -30,7 +30,7 @@ s.onload = () => {
     location.assign('index.html');
   }});
   gbtn.textContent = '';
-  google.accounts.id.renderButton(gbtn, {theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular'});
+  google.accounts.id.renderButton(gbtn, {theme: 'filled_black', size: 'large', text: 'continue_with', shape: 'pill', width: 300});
   show();
 };
 s.onerror = () => { if (!getName()) status.textContent = 'Could not reach Google. Try again later.'; };

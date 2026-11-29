@@ -7,7 +7,7 @@ No server, no database, no build step.
 |---|---|
 | `index.html` | Main site: products, catalogue, contact |
 | `showcase.html` (with `prism.js`, `fx.js`, `assets/`) | 3D tool showcase and cutting data calculator |
-| `login.html`, `login.js`, `login3d.js`, `session.js` | Log in page. Google sign-in greets the user by name; it protects nothing |
+| `login.html`, `login.js`, `session.js` | Log in page. Google sign-in greets the user by name; it protects nothing |
 | `privacy.html`, `terms.html`, `cookies.html`, `refund.html` | Draft legal pages |
 
 ## Layers of protection in place

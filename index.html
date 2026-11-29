@@ -14,7 +14,7 @@
 /* Palette: navy + its colour-wheel opposite (orange) on cream paper */
 :root {
   --page: #08090b; --paper: #121418; --sheet: #191c22; --band: #121418;
-  --ink: #eef0f4; --ink-2: #c9ced8; --accent: #3b74e8; --accent-soft: #9dbcff;
+  --ink: #eef0f4; --ink-2: #c9ced8; --accent: #2f6ae0; --accent-soft: #7ea8ff;
   --muted: #9aa2b1; --line: rgb(255 255 255 / .14);
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --sans: Barlow, system-ui, sans-serif;
@@ -457,6 +457,11 @@ img, svg { display: block; }
 .consent input { width: 22px; height: 22px; flex: none; }
 .foot-bottom a { margin-right: 14px; text-decoration: underline; }
 html { color-scheme: dark; }
+/* one blue, calm page: no opening wipe, pulsing dot or scrolling strip */
+.splash { display: none !important; }
+.dot::after { animation: none !important; }
+.marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 14px; padding: 0 var(--gutter); font-size: clamp(20px, 2.4vw, 30px); }
+.marquee-track span:nth-of-type(n + 7), .marquee-track i:nth-of-type(n + 7) { display: none; }
 </style>
 </head>
 <body>
@@ -858,7 +863,7 @@ $('#heroSocials').innerHTML = SOCIALS.map((s, i) => `${i ? `<li class="slash fad
 $('#details').innerHTML = [...OFFICES.map(([label, a]) => [label, `${esc(a)}<br>${mapLink(a)}`]), ['Phone and email', 'To be added']].map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
 $('#footContact').innerHTML = OFFICES.map(([label, a]) => `<li><b>${label}</b><br>${esc(a)}<br>${mapLink(a)}</li>`).join('') ;
 const IND = ['Aerospace', 'Automotive', 'Die & Mould', 'Medical', 'Energy', 'General Engineering'];
-$('#marquee').innerHTML = [...IND, ...IND].map(w => `<span>${esc(w)}</span><i>✦</i>`).join('');
+$('#marquee').innerHTML = [...IND, ...IND].map(w => `<span>${esc(w)}</span><i>/</i>`).join('');
 
 // ---- Products ----
 const CATS = ['All', ...new Set(PRODUCTS.map(p => p.cat))];
