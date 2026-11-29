@@ -7,7 +7,7 @@ No server, no database, no build step.
 |---|---|
 | `index.html` | Main site: products, catalogue, contact |
 | `showcase.html` (with `prism.js`, `fx.js`, `assets/`) | 3D tool showcase and cutting data calculator |
-| `login.html`, `login.js` | Log in page. Google sign-in is **off** until a client ID is set |
+| `login.html`, `login.js` | Log in page. Google sign-in greets the user by name; it protects nothing |
 | `privacy.html`, `terms.html`, `cookies.html`, `refund.html` | Draft legal pages |
 
 ## Layers of protection in place
@@ -46,8 +46,8 @@ No server, no database, no build step.
 - Confirm the product list, specifications and catalogue names.
 - Confirm you have the rights to every image. The tool images and 3D models were made with `tools/render_tools.py`.
 
-## Turning on Google sign-in
+## Google sign-in settings
 
 1. In Google Cloud Console create an OAuth client of type "Web application".
 2. Add the site origin to "Authorised JavaScript origins".
-3. Put the client ID in `CLIENT_ID` in `login.js`.
+3. The client ID is in `CLIENT_ID` in `login.js`. While the Google app is in "Testing", only listed test users can sign in.
