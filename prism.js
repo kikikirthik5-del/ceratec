@@ -12,11 +12,10 @@ export function refract(d, n, eta) {
 }
 console.assert(Math.abs(refract([Math.SQRT1_2, Math.SQRT1_2], [0, -1], 1 / 1.5)[0] - Math.SQRT1_2 / 1.5) < 1e-9, 'Snell');
 
+// shades from white to steel blue across the spectrum, to stay inside the blue and white theme
 function colour(w) {
-  const t = (a, b) => (w - a) / (b - a);
-  const [r, g, b] = w < 440 ? [t(470, 380) * .6, 0, 1] : w < 490 ? [0, t(440, 490), 1] : w < 510 ? [0, 1, t(510, 490)]
-    : w < 580 ? [t(510, 580), 1, 0] : w < 645 ? [1, t(645, 580), 0] : [1, 0, 0];
-  return `${r * 255 | 0},${g * 255 | 0},${b * 255 | 0}`;
+  const t = (w - 410) / 285;
+  return `${235 - 125 * (1 - t) | 0},${242 - 72 * (1 - t) | 0},255`;
 }
 const WAVES = Array.from({length: 48}, (_, i) => 410 + 285 * i / 47);
 
@@ -57,7 +56,7 @@ export function prismHero(section, canvas, reduced) {
   texture.minFilter = THREE.LinearFilter;
   const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({map: texture, toneMapped: false}));
   const glass = new THREE.Mesh(undefined, new THREE.MeshPhysicalMaterial({
-    transmission: 1, roughness: .04, ior: 1.6, color: '#eaf2ff', envMapIntensity: 1.4, clearcoat: 1
+    transmission: 1, roughness: .04, ior: 1.6, color: '#eaf2ff', envMapIntensity: 2.6, clearcoat: 1
   }));
   scene.add(backdrop, glass);
 
@@ -117,10 +116,10 @@ export function prismHero(section, canvas, reduced) {
       const a = paths[i - 1], b = paths[i], rgb = colour(WAVES[i]);
       for (let s = 1; s < Math.min(a.length, b.length); s++) {
         const out = s === a.length - 1;
-        let style = `rgba(${rgb},.35)`;
+        let style = `rgba(${rgb},.2)`;
         if (out) {
           style = g.createLinearGradient(...a[s - 1], ...add(a[s - 1], add(a[s], a[s - 1], -1), .35));
-          [[0, .85], [.3, .45], [.6, .14], [1, 0]].forEach(([at, al]) => style.addColorStop(at, `rgba(${rgb},${al})`));
+          [[0, .6], [.3, .28], [.6, .08], [1, 0]].forEach(([at, al]) => style.addColorStop(at, `rgba(${rgb},${al})`));
         }
         g.fillStyle = style; g.beginPath();
         g.moveTo(...a[s - 1]); g.lineTo(...a[s]); g.lineTo(...b[s]); g.lineTo(...b[s - 1]);
@@ -129,11 +128,11 @@ export function prismHero(section, canvas, reduced) {
     }
 
     const back = sg.createLinearGradient(0, 0, 0, sheet.height);
-    back.addColorStop(0, '#030b26'); back.addColorStop(.6, '#0a2168'); back.addColorStop(1, '#1f5fe0');
+    back.addColorStop(0, '#071a4d'); back.addColorStop(1, '#071a4d');
     sg.globalCompositeOperation = 'source-over'; sg.filter = 'none';
     sg.fillStyle = back; sg.fillRect(0, 0, sheet.width, sheet.height);
     sg.globalCompositeOperation = 'lighter';
-    for (const [blur, alpha] of [[16, .6], [5, .8], [1.5, 1]]) {
+    for (const [blur, alpha] of [[10, .55], [3, .7], [1, 1]]) {
       sg.filter = `blur(${blur}px)`; sg.globalAlpha = alpha; sg.drawImage(light, 0, 0);
     }
     sg.globalAlpha = 1;
