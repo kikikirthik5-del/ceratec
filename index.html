@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ceratec | Precision Cutting Tools</title>
 <meta name="description" content="Ceratec supplies carbide and ceramic cutting tools for turning, milling, grooving, drilling, threading and special jobs.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#1f57d6;--navy:#081230;--ink:#08090b;--mut:#485066;--line:#cdd6ea;
---body:Barlow,system-ui,sans-serif;--head:'Barlow Condensed','Arial Narrow',sans-serif}
+--body:Archivo,system-ui,sans-serif;--head:Archivo,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fff;color:var(--ink);font:400 18px/1.55 var(--body)}
 a{color:inherit;text-decoration:none}
@@ -30,39 +30,41 @@ a:focus-visible{outline:3px solid #7ea8ff;outline-offset:3px}
 .band{background:var(--blue);color:#fff}
 .band .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:64px;padding-bottom:64px}
 .kick{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
-h1{font-size:clamp(46px,6.4vw,92px);text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,88px);font-weight:800;font-stretch:115%;letter-spacing:-.015em;text-transform:uppercase}
 .band p{font-size:19px;max-width:30em}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:2px solid #fff;font-weight:600}
 .btn.solid{background:#fff;color:var(--blue)}
 .btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 
-/* seven slanted tool panels */
-.tools-sec{padding:72px 0 80px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-h2{font-size:clamp(38px,4.6vw,64px);text-transform:uppercase}
+/* seven slanted photo panels: each photo slowly pans and zooms; hovering widens the panel */
+.tools-sec{padding:72px 0 88px}
+.head{margin-bottom:32px}
+h2{font-size:clamp(36px,4.4vw,60px);font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em}
 h2 span{color:var(--blue)}
 .rule{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
 .rule::before{content:'';width:56px;height:9px;border:solid var(--blue);border-width:0 2px;background:linear-gradient(var(--blue),var(--blue)) center/100% 2px no-repeat}
-.tools{display:flex;gap:8px;height:460px;padding:0 32px;list-style:none}
-.tools li{flex:1;min-width:0;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-.tools li:hover,.tools li:focus-within{flex:2.4}
-.tools a{position:relative;display:block;height:100%;overflow:hidden;transform:skewX(-9deg);color:#fff;
-  background-color:var(--navy);background-image:linear-gradient(rgb(126 168 255 / .14) 1px,transparent 1px),linear-gradient(90deg,rgb(126 168 255 / .14) 1px,transparent 1px);background-size:24px 24px;border-top:5px solid var(--blue)}
-.tools img{position:absolute;left:50%;top:44%;height:72%;width:auto;max-width:none;transform:translate(-50%,-50%) skewX(9deg);animation:drift 7s ease-in-out infinite alternate}
-.tools li:nth-child(2n) img{animation-delay:-3.5s}
-.tools li:nth-child(3n) img{animation-delay:-1.7s}
-.tools .tall{height:132%;rotate:-38deg}
-@keyframes drift{from{translate:0 -12px}to{translate:0 12px}}
-.tools b{position:absolute;left:24px;right:12px;bottom:18px;transform:skewX(9deg);font:700 22px/1.05 var(--head);text-transform:uppercase}
-.tools i{display:block;font:600 12px var(--body);letter-spacing:.16em;color:#7ea8ff;font-style:normal;margin-bottom:6px}
+.tools{display:flex;gap:16px;height:480px;padding:0 40px;list-style:none}
+.tools li{flex:1;min-width:0;transition:flex .6s cubic-bezier(.2,.8,.2,1)}
+.tools li:hover,.tools li:focus-within{flex:2.6}
+.tools a{position:relative;display:block;height:100%;overflow:hidden;transform:skewX(-6deg);color:#fff;background:var(--navy);border-top:5px solid var(--blue)}
+.tools img{position:absolute;inset:-6% -30%;width:160%;height:112%;object-fit:cover;transform:skewX(6deg);animation:pan 14s ease-in-out infinite alternate}
+.tools li:nth-child(2n) img{animation-delay:-7s}.tools li:nth-child(3n) img{animation-delay:-4s}
+@keyframes pan{from{translate:-8% 0;scale:1}to{translate:8% -3%;scale:1.14}}
+.tools a::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgb(8 18 48 / .92))}
+.tools b{position:absolute;z-index:1;left:26px;right:12px;bottom:20px;transform:skewX(6deg);font:800 clamp(15px,1.35vw,20px)/1.05 var(--head);font-stretch:100%;text-transform:uppercase}
+.tools i{display:block;font:600 12px var(--body);letter-spacing:.16em;color:#9dbcff;font-style:normal;margin-bottom:6px}
 
-/* vision and mission: the bottom strip of the sketch */
-.vm{border-top:1px solid var(--line)}
-.vm .in{display:grid;grid-template-columns:1fr 1fr}
-.vm div{padding:56px 0 64px}
-.vm div+div{border-left:1px solid var(--line);padding-left:48px}
-.vm p{font:700 clamp(30px,3.4vw,46px)/1.1 var(--head);max-width:12em}
+/* vision and mission */
+.vm{padding:0 0 88px}
+.vm .in{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vm article{position:relative;min-height:320px;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;color:#fff;overflow:hidden}
+.vm .vis{background:var(--blue)}
+.vm .mis{background-color:var(--navy);background-image:linear-gradient(rgb(126 168 255 / .14) 1px,transparent 1px),linear-gradient(90deg,rgb(126 168 255 / .14) 1px,transparent 1px);background-size:32px 32px}
+.vm .num{position:absolute;right:28px;top:12px;font:800 140px/1 var(--head);font-stretch:125%;color:rgb(255 255 255 / .12)}
+.vm .rule{color:#fff}.vm .rule::before{border-color:#fff;background-image:linear-gradient(#fff,#fff)}
+.vm h3{font:800 clamp(30px,3.2vw,44px)/1.05 var(--head);font-stretch:110%;max-width:11em}
+.vm p.say{margin-top:14px;font-size:17px;max-width:30em;color:rgb(255 255 255 / .85)}
 
 .foot{background:var(--navy);color:#fff;font-size:15px}
 .foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
@@ -73,13 +75,12 @@ h2 span{color:var(--blue)}
   .band .in{grid-template-columns:1fr;padding-top:44px;padding-bottom:44px}
   .tools{display:grid;grid-template-columns:1fr 1fr;height:auto;padding:0}
   .tools li:last-child{grid-column:1/-1}
-  .tools a{transform:none;height:200px}
-  .tools img,.tools b{transform:translate(-50%,-50%)}
-  .tools b{transform:none;left:16px}
-  .vm .in{grid-template-columns:1fr}.vm div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
-  .vm div{padding:40px 0}
+  .tools a{transform:none;height:220px}
+  .tools img,.tools b{transform:none}
+  .tools b{left:16px}
+  .vm .in{grid-template-columns:1fr}.vm article{min-height:260px;padding:32px 24px}
 }
-@media (prefers-reduced-motion:reduce){.tools img{animation:none}.tools li{transition:none}}
+@media (prefers-reduced-motion:reduce){.tools img{animation:none;translate:none;scale:none}.tools li{transition:none}}
 </style>
 </head>
 <body>
@@ -103,19 +104,19 @@ h2 span{color:var(--blue)}
 <section class="tools-sec" aria-labelledby="tools-h">
   <div class="in head"><div><p class="rule">Tool families</p><h2 id="tools-h">Seven ways <span>to cut.</span></h2></div></div>
   <ul class="tools in">
-    <li><a href="site.html#products"><img src="img/insert.webp" alt=""><b><i>01</i>Turning inserts</b></a></li>
-    <li><a href="site.html#products"><img src="img/endmill.webp" alt=""><b><i>02</i>End mills</b></a></li>
-    <li><a href="site.html#products"><img src="img/ballnose.webp" alt=""><b><i>03</i>Ball nose</b></a></li>
-    <li><a href="site.html#products"><img src="img/drill.webp" alt=""><b><i>04</i>Drills</b></a></li>
-    <li><a href="site.html#products"><img src="img/reamer.webp" alt=""><b><i>05</i>Reamers</b></a></li>
-    <li><a href="site.html#products"><img src="img/threadmill.webp" alt=""><b><i>06</i>Thread mills</b></a></li>
-    <li><a href="site.html#products"><img class="tall" src="img/hero-endmill.webp" alt=""><b><i>07</i>Special tools</b></a></li>
+    <li><a href="site.html#products"><img src="https://images.unsplash.com/photo-1666618090858-fbcee636bd3e?w=900&q=70&auto=format" alt="A cutting tool machining a bar held in a lathe chuck" loading="lazy"><b><i>01</i>Turning</b></a></li>
+    <li><a href="site.html#products"><img src="https://images.unsplash.com/photo-1713371398484-cc4e4f6a262a?w=900&q=70&auto=format" alt="A face mill cutting a metal part" loading="lazy"><b><i>02</i>Milling</b></a></li>
+    <li><a href="site.html#products"><img src="https://images.unsplash.com/photo-1666634157070-6fd830fb5672?w=900&q=70&auto=format" alt="A lathe tool cutting into a turning bar" loading="lazy"><b><i>03</i>Grooving</b></a></li>
+    <li><a href="site.html#products"><img src="https://images.unsplash.com/photo-1585201731775-0597e1be4bfb?w=900&q=70&auto=format" alt="A drill cutting metal with sparks" loading="lazy"><b><i>04</i>Drilling</b></a></li>
+    <li><a href="site.html#products"><img src="https://images.unsplash.com/photo-1662927169621-3b2fb70ee0f7?w=900&q=70&auto=format" alt="Close-up of a cut metal thread" loading="lazy"><b><i>05</i>Threading</b></a></li>
+    <li><a href="site.html#products"><img src="https://images.unsplash.com/photo-1602664876866-d3b33b77756b?w=900&q=70&auto=format" alt="A small end mill finishing an aluminium part" loading="lazy"><b><i>06</i>Finishing</b></a></li>
+    <li><a href="site.html#products"><img src="https://images.unsplash.com/photo-1713371398485-7bde1bde9def?w=900&q=70&auto=format" alt="A custom cutter machining a part" loading="lazy"><b><i>07</i>Special tools</b></a></li>
   </ul>
 </section>
 
 <section class="vm" aria-label="Vision and mission"><div class="in">
-  <div><p class="rule">Our vision</p><p>Make tool selection straightforward.</p></div>
-  <div><p class="rule">Our mission</p><p>Match the tool to the job.</p></div>
+  <article class="vis"><span class="num" aria-hidden="true">01</span><p class="rule">Our vision</p><div><h3>Make tool selection straightforward.</h3><p class="say">Clear options for every operation, so choosing a cutting tool takes minutes, not days.</p></div></article>
+  <article class="mis"><span class="num" aria-hidden="true">02</span><p class="rule">Our mission</p><div><h3>Match the tool to the job.</h3><p class="say">Tell us the part, the material and the machine. We suggest the tool that fits.</p></div></article>
 </div></section>
 </main>
 
