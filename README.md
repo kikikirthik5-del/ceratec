@@ -5,7 +5,8 @@ No server, no database, no build step.
 
 | File | What it is |
 |---|---|
-| `index.html` | Main site: products, catalogue, contact |
+| `index.html` | Home page: tool families, vision and mission |
+| `site.html` | About, products, catalogue and contact; each shows as its own page (`site.html#about` and so on) |
 | `showcase.html` (with `prism.js`, `fx.js`, `assets/`) | 3D tool showcase and cutting data calculator |
 | `login.html`, `login.js`, `session.js` | Log in page. Google sign-in greets the user by name; it protects nothing |
 | `privacy.html`, `terms.html`, `cookies.html`, `refund.html` | Draft legal pages |
