@@ -33,7 +33,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .hero .row{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;margin-top:36px;align-items:end}
 .hero .lead{font-size:21px;line-height:1.4;max-width:24em}
 .hero .lead+.lead{margin-top:14px}
-.hero .acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.acts{display:flex;gap:12px;flex-wrap:wrap}.hero .acts{margin-top:28px}
 .ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;font-size:14px;font-weight:600}
 .ghost:hover{background:var(--ink);color:var(--paper)}
 .fig{height:clamp(240px,39vh,460px);overflow:hidden;background:#1a1d22}
@@ -54,12 +54,20 @@ h2{font:800 clamp(40px,5.4vw,84px)/.92 var(--sans);font-stretch:75%;letter-spaci
 .facts{list-style:none}
 .facts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
 .facts li:first-child{padding-top:4px}
-.facts b{font-size:19px;font-weight:700}
+.facts span{overflow-wrap:anywhere}.facts b{font-size:19px;font-weight:700}
 input,textarea,select{width:100%;min-height:48px;padding:10px 14px;border:1px solid #7b7e85;border-radius:0;background:#fff;color:var(--ink);font:400 16px var(--sans)}
-.form{display:grid;gap:18px}
+.form{display:grid;gap:16px}.form>*{min-width:0}
 .form label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.form .drop{position:relative;gap:2px;padding:16px;border:1px dashed #7b7e85;font-weight:400;cursor:pointer;transition:background .2s,border-color .2s}
+.form .drop:hover,.form .drop.over{border-color:var(--blue);background:#1f57d614}
+.drop:has(:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+.drop input{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0}
+.files{list-style:none}
+.files li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:15px}
+.files span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.files small{color:var(--mut);white-space:nowrap}
+.files button{margin-left:auto;min-height:44px;border:0;background:none;color:inherit;font-size:14px;text-decoration:underline}.files button:hover{color:var(--blue)}
 .form .consent{display:flex;gap:12px;font-weight:400}.form .consent input{flex:none;width:22px;min-height:22px;height:22px;accent-color:var(--blue)}
-.form .cta{justify-self:start;border:0;cursor:pointer;font-family:var(--sans)}
+.form button{cursor:pointer;font-family:var(--sans)}.form .cta{border:0}.form .ghost{background:none;color:inherit}.form .ghost:hover{background:var(--ink);color:var(--paper)}
 .note{font-size:15px;color:var(--mut)}
 /* legal and log in */
 .sheet{max-width:860px;padding:56px 32px 120px;margin:0 auto}

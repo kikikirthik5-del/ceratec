@@ -7,7 +7,7 @@ No server, no database, no build step.
 |---|---|
 | `index.html` | About us (the home page) |
 | `products.html` | The tools we sell, on one screen |
-| `contact.html`, `contact.js` | Phone, offices, and an enquiry form that opens WhatsApp |
+| `contact.html`, `contact.js` | Phone, offices, and a quote form that opens WhatsApp or an email draft |
 | `site.css` | The look of every page: colours, type, header, footer |
 | `showcase.html` (with `assets/`) | 3D tools and calculator. Not linked from the site |
 | `login.html`, `login.js`, `session.js` | Log in page. Not linked from the site. Google sign-in greets the user by name; it protects nothing |
@@ -28,7 +28,7 @@ No server, no database, no build step.
 | `rel="noopener"` on new-tab links | A page opened from here cannot control this one | |
 | Frame refusal on the log in page | Clickjacking protection | Log in page only; GitHub Pages cannot send a `frame-ancestors` header |
 | `noindex` on the log in page | Asks search engines not to list it | Not access control |
-| Data minimisation | No cookies, analytics or trackers. Browser storage holds only the signed-in first name. The enquiry form stores nothing; it opens WhatsApp with the message filled in | |
+| Data minimisation | No cookies, analytics or trackers. Browser storage holds only the signed-in first name. The enquiry form stores nothing; it opens WhatsApp or an email draft with the message filled in | |
 | No secrets in the code | No API keys, passwords or `.env` files in the repository. A Google OAuth client ID is public by design | |
 | Hosting | Static files only, so there is no database to inject or leak and no admin page | Network-level DDoS handling is whatever GitHub provides |
 
@@ -39,7 +39,7 @@ No server, no database, no build step.
 - **Accounts:** turn on two-factor login for GitHub (and any domain or Google account), and protect the `main` branch. Anyone who can push can change the live site.
 - **Custom domain:** if one is added, verify it in GitHub and remove DNS records that stop being used, to prevent subdomain takeover.
 - **Google sign-in:** browser-only sign-in proves nothing. Before it protects data or roles, a server must verify the ID token.
-- **Enquiry form:** it hands the message to WhatsApp (number in `contact.js`). Confirm that number is on WhatsApp.
+- **Enquiry form:** it hands the message to WhatsApp or the visitor's mail app (number and address in `contact.js`). Confirm that number is on WhatsApp.
 - This list is not a penetration test. None has been done.
 
 ## Before going public

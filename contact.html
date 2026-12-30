@@ -21,15 +21,22 @@
   <div class="split">
     <ul class="facts">
       <li><b>Phone</b><span><a class="u" href="tel:+919361116678">+91 93611 16678</a></span></li>
+      <li><b>Email</b><span><a class="u" href="mailto:sales@toolflotechnologies.com">sales@toolflotechnologies.com</a></span></li>
       <li><b>China HQ</b><span>Zhenbei Village, Yuanzhu Town, Taixing City, Taizhou, Jiangsu Province, China<br><a class="u" href="https://www.google.com/maps/search/?api=1&amp;query=Zhenbei%20Village%2C%20Yuanzhu%20Town%2C%20Taixing%20City%2C%20Taizhou%2C%20Jiangsu%20Province%2C%20China" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
       <li><b>India branch</b><span>23/76B-1, Avarampalayam, Kamadhenu Nagar, Krishnarayapuram, Illango Nagar, Coimbatore, Tamil Nadu 641006, India<br><a class="u" href="https://www.google.com/maps/search/?api=1&amp;query=23/76B-1%2C%20Avarampalayam%2C%20Kamadhenu%20Nagar%2C%20Krishnarayapuram%2C%20Illango%20Nagar%2C%20Coimbatore%2C%20Tamil%20Nadu%20641006%2C%20India" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
     </ul>
-    <form class="form" id="cform" method="post">
+    <form class="form" id="cform" method="post" aria-labelledby="quote-h">
+      <h2 id="quote-h">Get a quote</h2>
       <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
-      <label>What do you need?<textarea name="message" rows="4" required maxlength="1500" placeholder="Tool, size, material, quantity"></textarea></label>
+      <label>What do you need a quote for?<textarea name="message" rows="3" required maxlength="1500" placeholder="Tool, size, material, quantity"></textarea></label>
+      <div>
+        <label class="drop" id="drop"><input id="files" type="file" multiple accept="image/*,.pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.stl,.doc,.docx,.xls,.xlsx,.zip"><b>Add a drawing or photo</b><span>Drop files here or <u>choose them</u>. PDF, CAD or image, up to 20 MB.</span></label>
+        <ul class="files" id="filelist" aria-label="Files added"></ul>
+        <p class="note" id="fileerr" role="alert"></p>
+      </div>
       <label class="consent"><input type="checkbox" required><span>Ceratec may use these details to reply to me, as described in the <a class="u" href="privacy.html">privacy policy</a>.</span></label>
-      <button class="cta" type="submit">Continue in WhatsApp</button>
-      <p class="note" id="cdone" role="status">Opens WhatsApp with your message filled in. Nothing is sent until you press send there.</p>
+      <div class="acts"><button class="cta" type="submit" value="whatsapp">Continue with WhatsApp</button><button class="ghost" type="submit" value="email">Send by email</button></div>
+      <p class="note" id="cdone" role="status">Either one opens with your request already written. Nothing is sent until you press send there.</p>
     </form>
   </div>
 </main>
