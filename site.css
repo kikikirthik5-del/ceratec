@@ -57,6 +57,9 @@ h2{font:800 clamp(40px,5.4vw,84px)/.92 var(--sans);font-stretch:75%;letter-spaci
 .facts span{overflow-wrap:anywhere}.facts b{font-size:19px;font-weight:700}
 input,textarea,select{width:100%;min-height:48px;padding:10px 14px;border:1px solid #7b7e85;border-radius:0;background:#fff;color:var(--ink);font:400 16px var(--sans)}
 .form{display:grid;gap:16px}.form>*{min-width:0}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form .two>*{min-width:0}
+.form[inert]{opacity:.6}
+.note[data-state=sent],.note[data-state=failed]{padding:12px 16px;border-left:3px solid var(--blue);background:#1f57d614;color:var(--ink);font-weight:600}.note[data-state=failed]{border-color:#b3261e;background:#b3261e14}
 .form label{display:grid;gap:6px;font-size:15px;font-weight:600}
 .form .drop{position:relative;gap:2px;padding:16px;border:1px dashed #7b7e85;font-weight:400;cursor:pointer;transition:background .2s,border-color .2s}
 .form .drop:hover,.form .drop.over{border-color:var(--blue);background:#1f57d614}
@@ -91,5 +94,5 @@ input,textarea,select{width:100%;min-height:48px;padding:10px 14px;border:1px so
   .range{grid-template-columns:1fr 1fr;gap:24px 16px}.range h2{font-size:24px}.range ul a{padding:8px 0}
   .sheet{padding:40px 20px 80px}
 }
-@media (max-width:480px){.top nav{gap:14px}.logo{font-size:17px}.hero .lead{font-size:18px}.facts li{grid-template-columns:1fr}}
+@media (max-width:480px){.top nav{gap:14px}.logo{font-size:17px}.hero .lead{font-size:18px}.facts li,.form .two{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig img{animation:none}}
