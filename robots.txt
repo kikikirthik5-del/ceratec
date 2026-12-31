@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /showcase.html
+
+Sitemap: https://kikikirthik5-del.github.io/ceratec/sitemap.xml
